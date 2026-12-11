@@ -25,10 +25,10 @@ test('buildVerifikFlowUrl builds /s/:sessionToken URL with embed and parentOrigi
 
 test('buildVerifikFlowUrl supports direct existing customer projectId embeds across kyc, kyb, auth, and human_authn', () => {
   const kyc = buildVerifikFlowUrl({ projectId: 'proj1', flowType: 'kyc' });
-  assert.equal(new URL(kyc.url).pathname, '/sign-up/proj1');
+  assert.equal(new URL(kyc.url).pathname, '/verify/proj1');
 
-  const kycV3 = buildVerifikFlowUrl({ projectId: 'proj1', flowType: 'kyc', useV3Verify: true });
-  assert.equal(new URL(kycV3.url).pathname, '/verify/proj1');
+  const kycExplicit = buildVerifikFlowUrl({ projectId: 'proj1', flowType: 'kyc', useV3Verify: true });
+  assert.equal(new URL(kycExplicit.url).pathname, '/verify/proj1');
 
   const kyb = buildVerifikFlowUrl({ projectId: 'proj1', flowType: 'kyb' });
   assert.equal(new URL(kyb.url).pathname, '/verify-business/proj1');

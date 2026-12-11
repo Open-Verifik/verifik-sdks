@@ -1,0 +1,58 @@
+{
+  "name": "@verifik/access-angular",
+  "version": "0.1.0",
+  "description": "Angular 17+ standalone providers, Signals service, functional Guards, and origin-safe HTTP Interceptor for Verifik SmartAccess",
+  "main": "./dist/cjs/node-entry.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "node": {
+        "import": "./dist/esm/node-entry.js",
+        "require": "./dist/cjs/node-entry.js"
+      },
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/node-entry.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@verifik/access": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=17.0.0",
+    "@angular/core": ">=17.0.0",
+    "@angular/router": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json','{\\\"type\\\":\\\"module\\\"}');fs.writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}');\"",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "verifik",
+    "smart-access",
+    "angular",
+    "signals",
+    "guards",
+    "interceptor",
+    "oidc"
+  ],
+  "license": "MIT"
+}

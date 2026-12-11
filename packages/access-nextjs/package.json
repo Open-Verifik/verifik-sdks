@@ -1,0 +1,47 @@
+{
+  "name": "@verifik/access-nextjs",
+  "version": "0.1.0",
+  "description": "Security-first Next.js App Router BFF handlers, Edge Middleware, and Server Component session helpers for Verifik SmartAccess",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@verifik/access": "^0.1.0"
+  },
+  "peerDependencies": {
+    "next": ">=14.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json','{\\\"type\\\":\\\"module\\\"}');fs.writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}');\"",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "verifik",
+    "smart-access",
+    "nextjs",
+    "oidc",
+    "pkce",
+    "edge-middleware",
+    "bff",
+    "step-up"
+  ],
+  "license": "MIT"
+}

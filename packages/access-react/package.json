@@ -1,0 +1,50 @@
+{
+  "name": "@verifik/access-react",
+  "version": "0.1.0",
+  "description": "React Context, Hooks, and UI components for Verifik SmartAccess OIDC, Passkeys, Step-Up Auth, and Session management",
+  "main": "./dist/cjs/node-entry.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "node": {
+        "import": "./dist/esm/node-entry.js",
+        "require": "./dist/cjs/node-entry.js"
+      },
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/node-entry.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@verifik/access": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json','{\\\"type\\\":\\\"module\\\"}');fs.writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}');\"",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "verifik",
+    "smart-access",
+    "react",
+    "hooks",
+    "oidc",
+    "passkeys",
+    "step-up"
+  ],
+  "license": "MIT"
+}
