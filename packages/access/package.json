@@ -1,0 +1,39 @@
+{
+  "name": "@verifik/access",
+  "version": "0.1.0",
+  "description": "Zero-dependency Verifik SmartAccess SDK for OIDC PKCE, ES256 JWKS verification, WebAuthn Passkeys, 5-method Step-Up Auth, Sessions, and TOTP MFA",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json','{\\\"type\\\":\\\"module\\\"}');fs.writeFileSync('dist/cjs/package.json','{\\\"type\\\":\\\"commonjs\\\"}');\"",
+    "size-check": "node scripts/check-size.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "verifik",
+    "smart-access",
+    "oidc",
+    "pkce",
+    "jwks",
+    "webauthn",
+    "passkeys",
+    "step-up",
+    "mfa",
+    "totp"
+  ],
+  "license": "MIT"
+}

@@ -25,9 +25,7 @@ export function buildVerifikFlowUrl(options: VerifikOpenOptions, parentOrigin?: 
     } else if (flowType === 'human_authn') {
       targetPath = `/sign-in/${encodeURIComponent(targetId)}/human-id`;
     } else {
-      targetPath = options.useV3Verify
-        ? `/verify/${encodeURIComponent(targetId)}`
-        : `/sign-up/${encodeURIComponent(targetId)}`;
+      targetPath = `/verify/${encodeURIComponent(targetId)}`;
     }
   }
 

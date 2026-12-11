@@ -43,7 +43,7 @@ export interface VerifikOpenOptions {
   projectFlowId?: string;
   /** Flow route selector when embedding via projectId/projectFlowId */
   flowType?: VerifikFlowType;
-  /** Route v2 KYC to /verify/:id (true) vs /sign-up/:id (false, default) */
+  /** @deprecated SmartEnroll v2 always routes KYC flows to /verify/:id */
   useV3Verify?: boolean;
   /** Override hosted app base URL (defaults to https://access.verifik.co) */
   baseUrl?: string;
